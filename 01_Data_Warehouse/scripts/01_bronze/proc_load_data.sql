@@ -152,8 +152,6 @@ BEGIN
 
             EXEC sp_executesql @SQL;
 
-            EXEC sp_executesql @SQL;
-
             SET @et_time = GETDATE();
 
             PRINT '>> Load Duration: '
