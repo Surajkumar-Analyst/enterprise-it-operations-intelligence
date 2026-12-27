@@ -142,15 +142,15 @@ BEGIN
 
             SET @SQL =
                 N'BULK INSERT bronze.' + QUOTENAME(@TableName) +
-                N' FROM ''' + @FilePath + N'''
+                N' FROM ''' + REPLACE(@FilePath, '''', '''''') + N'''
                 WITH
                 (
-                    FORMAT = ''CSV'',
                     FIRSTROW = 2,
-                    FIELDQUOTE = ''"'',
-                    CODEPAGE = ''65001'',
+                    FIELDTERMINATOR = '','',
                     TABLOCK
                 );';
+
+            EXEC sp_executesql @SQL;
 
             EXEC sp_executesql @SQL;
 
