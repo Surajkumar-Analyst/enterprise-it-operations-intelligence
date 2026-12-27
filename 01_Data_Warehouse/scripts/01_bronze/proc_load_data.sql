@@ -147,11 +147,11 @@ BEGIN
                 (
                     FIRSTROW = 2,
                     FIELDTERMINATOR = '','',
+                    ROWTERMINATOR = ''0x0a'',
                     TABLOCK
                 );';
 
-            EXEC sp_executesql @SQL;
-
+            EXEC sys.sp_executesql @SQL;
             SET @et_time = GETDATE();
 
             PRINT '>> Load Duration: '
